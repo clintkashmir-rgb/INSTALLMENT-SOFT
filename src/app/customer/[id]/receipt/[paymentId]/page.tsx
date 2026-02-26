@@ -1,12 +1,11 @@
 "use client"
 
-import React, { useEffect } from "react"
+import React from "react"
 import { useParams } from "next/navigation"
-import { Building2, Phone, Mail, MapPin, CheckCircle2 } from "lucide-react"
+import { Building2, Phone, Mail, MapPin, CheckCircle2, Loader2 } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import { useDoc, useFirestore, useMemoFirebase } from "@/firebase"
 import { doc } from "firebase/firestore"
-import { Loader2 } from "lucide-react"
 
 export default function PaymentReceiptPage() {
   const params = useParams()
@@ -45,13 +44,13 @@ export default function PaymentReceiptPage() {
             <Building2 className="h-6 w-6 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-black text-primary tracking-tighter uppercase">AAMIR ENGINEERING</h1>
+            <h1 className="text-xl font-black text-primary tracking-tighter uppercase">GULZAR ALI CORPORATION</h1>
             <p className="text-[8px] font-bold tracking-[0.2em] text-accent-foreground opacity-70">PREMIUM INSTALLMENT MANAGEMENT</p>
           </div>
         </div>
-        <div className="text-right text-[8px] font-medium leading-tight">
+        <div className="text-right text-[8px] font-medium leading-tight text-black">
           <p>+92 300 1234567</p>
-          <p>info@aamirengineering.com</p>
+          <p>info@gulzarali.com</p>
           <p>Main Market, Shop #12, Karachi</p>
         </div>
       </div>
@@ -63,7 +62,7 @@ export default function PaymentReceiptPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 mb-6 text-sm">
+      <div className="grid grid-cols-2 gap-4 mb-6 text-sm text-black">
         <div className="bg-slate-50 p-3 rounded-lg border border-slate-100">
           <p className="text-[10px] text-slate-500 font-bold uppercase mb-1">Receipt Information</p>
           <div className="space-y-1">
@@ -82,7 +81,7 @@ export default function PaymentReceiptPage() {
         </div>
       </div>
 
-      <div className="border rounded-lg overflow-hidden mb-6">
+      <div className="border rounded-lg overflow-hidden mb-6 text-black">
         <table className="w-full text-sm">
           <thead className="bg-slate-100 border-b">
             <tr>
@@ -107,7 +106,7 @@ export default function PaymentReceiptPage() {
         </table>
       </div>
 
-      <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-8">
+      <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-8 text-black">
         <div className="flex justify-between items-center text-xs">
           <div>
             <p className="text-slate-500 font-bold uppercase mb-1">Remaining Balance</p>
@@ -122,7 +121,7 @@ export default function PaymentReceiptPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-12 mt-12 mb-10">
+      <div className="grid grid-cols-2 gap-12 mt-12 mb-10 text-black">
         <div className="text-center">
           <div className="border-b border-black h-10 mb-2"></div>
           <p className="text-[10px] font-bold uppercase">Customer Signature</p>

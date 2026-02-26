@@ -2,8 +2,8 @@ import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Aamir Engineering System',
-    short_name: 'AamirPay',
+    name: 'Gulzar Ali Corporation System',
+    short_name: 'GulzarPay',
     description: 'Premium Installment Management System',
     start_url: '/',
     display: 'standalone',
@@ -11,12 +11,12 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#eab308',
     icons: [
       {
-        src: 'https://placehold.co/192x192/221852/ffffff?text=AE',
+        src: 'https://placehold.co/192x192/221852/ffffff?text=GZ',
         sizes: '192x192',
         type: 'image/png',
       },
       {
-        src: 'https://placehold.co/512x512/221852/ffffff?text=AAMIR',
+        src: 'https://placehold.co/512x512/221852/ffffff?text=GULZAR',
         sizes: '512x512',
         type: 'image/png',
       },

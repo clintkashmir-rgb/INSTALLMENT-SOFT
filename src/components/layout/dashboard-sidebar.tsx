@@ -40,7 +40,7 @@ export function DashboardSidebar() {
           <div className="bg-accent p-2 rounded-lg">
             <Building2 className="text-accent-foreground h-5 w-5" />
           </div>
-          <span className="font-headline font-bold text-lg group-data-[collapsible=icon]:hidden">
+          <span className="font-headline font-bold text-lg group-data-[collapsible=icon]:hidden text-white">
             GULZAR ALI
           </span>
         </div>
@@ -54,7 +54,7 @@ export function DashboardSidebar() {
                 asChild
                 isActive={pathname === item.url}
                 tooltip={item.title}
-                className="h-12"
+                className="h-12 text-white hover:bg-white/5"
               >
                 <Link href={item.url}>
                   <item.icon className="h-5 w-5" />
