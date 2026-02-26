@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from "react"
@@ -79,7 +78,7 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
-          <Card key={stat.title} className="border border-white/10 bg-card shadow-xl overflow-hidden">
+          <Card key={stat.title} className="border border-white/20 bg-card shadow-xl overflow-hidden">
             <CardContent className="p-4 md:p-6">
               <div className="flex flex-col items-start justify-between gap-2">
                 <div className={`${stat.bg} p-2 rounded-xl mb-1`}>
@@ -96,7 +95,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <Card className="border border-white/10 bg-card shadow-xl">
+        <Card className="border border-white/20 bg-card shadow-xl">
           <CardHeader className="pb-4">
             <CardTitle className="text-white text-lg flex items-center gap-2 font-bold">
               <AlertTriangle className="h-5 w-5 text-red-400" />
@@ -111,7 +110,7 @@ export default function DashboardPage() {
                 <p className="text-center py-8 text-white/50 text-xs">All accounts clear.</p>
               ) : (
                 customers?.filter(c => c.status === 'Overdue').slice(0, 5).map((c) => (
-                  <div key={c.id} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
+                  <div key={c.id} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
                     <div className="flex items-center gap-2">
                       <div className="h-8 w-8 rounded-full bg-slate-700 flex items-center justify-center font-bold text-white text-[10px]">
                         {c.fullName.charAt(0)}
@@ -129,7 +128,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="border border-white/10 bg-card shadow-xl">
+        <Card className="border border-white/20 bg-card shadow-xl">
           <CardHeader className="pb-4">
             <CardTitle className="text-white text-lg flex items-center gap-2 font-bold">
               <CalendarClock className="h-5 w-5 text-accent" />
@@ -142,7 +141,7 @@ export default function DashboardPage() {
                 <div className="flex justify-center py-8"><Loader2 className="h-8 w-8 animate-spin text-accent" /></div>
               ) : (
                 customers?.slice(0, 5).map((c) => (
-                  <div key={c.id} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
+                  <div key={c.id} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
                     <div className="flex items-center gap-2">
                       <div className="h-8 w-8 rounded-full bg-accent/20 flex items-center justify-center font-bold text-accent text-[10px]">
                         {c.fullName.charAt(0)}

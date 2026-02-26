@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect } from "react"
@@ -34,10 +33,9 @@ export default function LoginPage() {
     setIsLoading(true)
 
     try {
-      // Real Firebase Authentication
-      // Note: Default credentials as per previous simulation logic: admin@gulzar.com / admin123
-      // User must create this user in Firebase Console Auth tab first.
-      await signInWithEmailAndPassword(auth, email.includes('@') ? email : `${email}@gulzar.com`, password)
+      // If user enters 'admin', we map it to 'admin@gulzar.com' as per Elyas Sahib's setup
+      const loginEmail = email.includes('@') ? email : `${email}@gulzar.com`
+      await signInWithEmailAndPassword(auth, loginEmail, password)
       
       toast({
         title: "Access Granted",
@@ -49,7 +47,7 @@ export default function LoginPage() {
       toast({
         variant: "destructive",
         title: "Access Denied",
-        description: error.message || "Invalid credentials. Please contact AAMIR ENGINEERING.",
+        description: "Invalid credentials. Please ensure user is created in Firebase Console.",
       })
     } finally {
       setIsLoading(false)
@@ -72,27 +70,27 @@ export default function LoginPage() {
           <h1 className="text-4xl font-black tracking-tighter text-white uppercase">
             GULZAR ALI <span className="text-accent">CORPORATION</span>
           </h1>
-          <p className="text-slate-400 font-medium uppercase tracking-[0.2em] text-[10px] md:text-xs">
+          <p className="text-white font-medium uppercase tracking-[0.2em] text-[10px] md:text-xs opacity-90">
             Admin Management Gateway
           </p>
         </div>
 
-        <Card className="border-white/10 bg-secondary/30 backdrop-blur-xl shadow-2xl rounded-[2rem] overflow-hidden">
+        <Card className="border-white/20 bg-secondary/30 backdrop-blur-xl shadow-2xl rounded-[2rem] overflow-hidden">
           <CardHeader className="pt-8 px-8 pb-4">
             <CardTitle className="text-2xl font-bold text-white">Login to System</CardTitle>
-            <CardDescription className="text-slate-400">Authorized personnel only.</CardDescription>
+            <CardDescription className="text-white/70">Authorized personnel only.</CardDescription>
           </CardHeader>
           <CardContent className="p-6 md:p-8 pt-2">
             <form onSubmit={handleLogin} className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="username" className="text-white font-semibold">Admin Email / Username</Label>
+                <Label htmlFor="username" className="text-white font-semibold">Username</Label>
                 <div className="relative group">
-                  <User className="absolute left-3 top-3.5 h-5 w-5 text-slate-500 group-focus-within:text-accent transition-colors" />
+                  <User className="absolute left-3 top-3.5 h-5 w-5 text-white/50 group-focus-within:text-accent transition-colors" />
                   <Input 
                     id="username"
                     type="text"
-                    placeholder="admin@gulzar.com" 
-                    className="pl-10 h-12 bg-background/50 border-white/10 text-white focus:ring-accent rounded-xl text-base"
+                    placeholder="admin" 
+                    className="pl-10 h-12 bg-background/50 border-white/20 text-white focus:ring-accent rounded-xl text-base placeholder:text-white/30"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -100,14 +98,14 @@ export default function LoginPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-white font-semibold">System Password</Label>
+                <Label htmlFor="password" className="text-white font-semibold">Password</Label>
                 <div className="relative group">
-                  <Lock className="absolute left-3 top-3.5 h-5 w-5 text-slate-500 group-focus-within:text-accent transition-colors" />
+                  <Lock className="absolute left-3 top-3.5 h-5 w-5 text-white/50 group-focus-within:text-accent transition-colors" />
                   <Input 
                     id="password"
                     type={showPassword ? "text" : "password"} 
-                    placeholder="••••••••" 
-                    className="pl-10 pr-10 h-12 bg-background/50 border-white/10 text-white focus:ring-accent rounded-xl text-base"
+                    placeholder="admin123" 
+                    className="pl-10 pr-10 h-12 bg-background/50 border-white/20 text-white focus:ring-accent rounded-xl text-base placeholder:text-white/30"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -115,7 +113,7 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-3.5 text-slate-500 hover:text-white transition-colors"
+                    className="absolute right-3 top-3.5 text-white/50 hover:text-white transition-colors"
                   >
                     {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                   </button>
@@ -138,15 +136,15 @@ export default function LoginPage() {
               </Button>
             </form>
           </CardContent>
-          <CardFooter className="pb-8 px-8 flex flex-col items-center gap-4 border-t border-white/5 pt-6">
-            <p className="text-[10px] text-muted-foreground/40 font-bold uppercase tracking-widest text-center">
+          <CardFooter className="pb-8 px-8 flex flex-col items-center gap-4 border-t border-white/10 pt-6">
+            <p className="text-[10px] text-white/40 font-bold uppercase tracking-widest text-center">
               System Protected by AES-256 Encryption
             </p>
           </CardFooter>
         </Card>
       </div>
 
-      <footer className="mt-auto md:mt-12 p-8 text-center text-[10px] text-muted-foreground/50 uppercase tracking-[0.3em] font-black">
+      <footer className="mt-auto md:mt-12 p-8 text-center text-[10px] text-white/50 uppercase tracking-[0.3em] font-black">
         © 2026 AAMIR ENGINEERING • SYSTEM V2.1.0
       </footer>
     </div>
