@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from "react"
@@ -29,7 +30,7 @@ export default function DashboardPage() {
       title: "Total Customers", 
       value: customers?.length.toString() || "0", 
       icon: Users, 
-      color: "text-blue-400", 
+      color: "text-blue-300", 
       bg: "bg-blue-400/10" 
     },
     { 
@@ -43,14 +44,14 @@ export default function DashboardPage() {
       title: "Monthly Collection", 
       value: formatCurrency(customers?.reduce((acc, c) => acc + (c.monthlyInstallment || 0), 0) || 0), 
       icon: TrendingUp, 
-      color: "text-green-400", 
+      color: "text-green-300", 
       bg: "bg-green-400/10" 
     },
     { 
       title: "Overdue Accounts", 
       value: customers?.filter(c => c.status === 'Overdue').length.toString() || "0", 
       icon: AlertTriangle, 
-      color: "text-destructive", 
+      color: "text-red-400", 
       bg: "bg-destructive/10" 
     },
   ]
@@ -64,10 +65,10 @@ export default function DashboardPage() {
         </div>
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative w-full sm:w-auto">
-            <Search className="absolute left-3 top-3.5 h-4 w-4 text-white/50" />
+            <Search className="absolute left-3 top-3.5 h-4 w-4 text-white/70" />
             <Input 
               placeholder="Search..." 
-              className="pl-10 w-full sm:w-[200px] bg-secondary border-none text-white h-11"
+              className="pl-10 w-full sm:w-[200px] bg-secondary border-none text-white h-11 placeholder:text-white/40"
             />
           </div>
           <Button className="bg-accent text-accent-foreground hover:bg-accent/90 h-11 font-bold">
@@ -78,15 +79,15 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
-          <Card key={stat.title} className="border border-white/5 bg-card shadow-xl overflow-hidden">
+          <Card key={stat.title} className="border border-white/10 bg-card shadow-xl overflow-hidden">
             <CardContent className="p-4 md:p-6">
               <div className="flex flex-col items-start justify-between gap-2">
                 <div className={`${stat.bg} p-2 rounded-xl mb-1`}>
                   <stat.icon className={`h-5 w-5 ${stat.color}`} />
                 </div>
                 <div className="w-full">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{stat.title}</p>
-                  <h3 className="text-sm md:text-xl font-bold text-white mt-0.5 truncate">{stat.value}</h3>
+                  <p className="text-[10px] font-bold text-white/70 uppercase tracking-widest">{stat.title}</p>
+                  <h3 className="text-sm md:text-xl font-black text-white mt-0.5 truncate">{stat.value}</h3>
                 </div>
               </div>
             </CardContent>
@@ -95,32 +96,32 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <Card className="border border-white/5 bg-card shadow-xl">
+        <Card className="border border-white/10 bg-card shadow-xl">
           <CardHeader className="pb-4">
-            <CardTitle className="text-white text-lg flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-destructive" />
-              Overdue
+            <CardTitle className="text-white text-lg flex items-center gap-2 font-bold">
+              <AlertTriangle className="h-5 w-5 text-red-400" />
+              Overdue Accounts
             </CardTitle>
           </CardHeader>
           <CardContent className="px-2 md:px-6">
             <div className="space-y-3">
               {isLoading ? (
                 <div className="flex justify-center py-8"><Loader2 className="h-8 w-8 animate-spin text-accent" /></div>
-              ) : customers?.filter(c => c.status === 'Overdue').length === 0 ? (
-                <p className="text-center py-8 text-slate-500 text-xs">All accounts clear.</p>
+              ) : !customers || customers?.filter(c => c.status === 'Overdue').length === 0 ? (
+                <p className="text-center py-8 text-white/50 text-xs">All accounts clear.</p>
               ) : (
                 customers?.filter(c => c.status === 'Overdue').slice(0, 5).map((c) => (
-                  <div key={c.id} className="flex items-center justify-between p-3 rounded-xl bg-secondary/50 border border-white/5">
+                  <div key={c.id} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
                     <div className="flex items-center gap-2">
                       <div className="h-8 w-8 rounded-full bg-slate-700 flex items-center justify-center font-bold text-white text-[10px]">
                         {c.fullName.charAt(0)}
                       </div>
                       <div>
-                        <p className="font-semibold text-white text-xs">{c.fullName}</p>
-                        <p className="text-[9px] text-slate-400">{c.id}</p>
+                        <p className="font-bold text-white text-xs">{c.fullName}</p>
+                        <p className="text-[9px] text-white/60">{c.id}</p>
                       </div>
                     </div>
-                    <p className="text-xs font-bold text-destructive">{formatCurrency(c.monthlyInstallment)}</p>
+                    <p className="text-xs font-black text-red-400">{formatCurrency(c.monthlyInstallment)}</p>
                   </div>
                 ))
               )}
@@ -128,11 +129,11 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="border border-white/5 bg-card shadow-xl">
+        <Card className="border border-white/10 bg-card shadow-xl">
           <CardHeader className="pb-4">
-            <CardTitle className="text-white text-lg flex items-center gap-2">
+            <CardTitle className="text-white text-lg flex items-center gap-2 font-bold">
               <CalendarClock className="h-5 w-5 text-accent" />
-              Recent
+              Recent Entries
             </CardTitle>
           </CardHeader>
           <CardContent className="px-2 md:px-6">
@@ -141,17 +142,17 @@ export default function DashboardPage() {
                 <div className="flex justify-center py-8"><Loader2 className="h-8 w-8 animate-spin text-accent" /></div>
               ) : (
                 customers?.slice(0, 5).map((c) => (
-                  <div key={c.id} className="flex items-center justify-between p-3 rounded-xl bg-secondary/50 border border-white/5">
+                  <div key={c.id} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
                     <div className="flex items-center gap-2">
                       <div className="h-8 w-8 rounded-full bg-accent/20 flex items-center justify-center font-bold text-accent text-[10px]">
                         {c.fullName.charAt(0)}
                       </div>
                       <div>
-                        <p className="font-semibold text-white text-xs">{c.fullName}</p>
-                        <p className="text-[9px] text-slate-400">{c.itemName}</p>
+                        <p className="font-bold text-white text-xs">{c.fullName}</p>
+                        <p className="text-[9px] text-white/60">{c.itemName}</p>
                       </div>
                     </div>
-                    <p className="text-xs font-bold text-green-400">+{formatCurrency(c.monthlyInstallment)}</p>
+                    <p className="text-xs font-black text-green-400">+{formatCurrency(c.monthlyInstallment)}</p>
                   </div>
                 ))
               )}
