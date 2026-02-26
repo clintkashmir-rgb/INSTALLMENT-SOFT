@@ -23,7 +23,7 @@
     --border: 221 82% 15%;
     --input: 221 82% 15%;
     --ring: 45 93% 47%;
-    --radius: 1rem;
+    --radius: 1.5rem;
     --sidebar-background: 221 82% 4%;
     --sidebar-foreground: 0 0% 100%;
     --sidebar-primary: 45 93% 47%;
@@ -40,16 +40,20 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-background text-white font-body antialiased selection:bg-accent selection:text-accent-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply text-white font-bold;
+    @apply text-white font-bold tracking-tight;
   }
-  p, span, label, div {
+  p, span, label, div, td, th {
     @apply text-white;
   }
   input, select, textarea {
     @apply text-white bg-secondary border-border focus:ring-accent !important;
+  }
+  /* Ensure focus states are clear */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
   }
 }
 
@@ -66,11 +70,11 @@
   }
   @page {
     size: A4;
-    margin: 1.5cm;
+    margin: 1cm;
   }
   * {
     color: black !important;
-    border-color: #000 !important;
+    border-color: #333 !important;
     background: transparent !important;
   }
   h1, h2, h3, h4, h5, h6, p, span, label, div, td, th {
@@ -78,11 +82,24 @@
   }
   .print-card {
     border: 1px solid black !important;
-    padding: 1rem !important;
-    margin-bottom: 1rem !important;
+    padding: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+    border-radius: 0.5rem !important;
   }
 }
 
 .print-only {
   display: none;
+}
+
+/* Custom Scrollbar for touch friendliness */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20;
 }

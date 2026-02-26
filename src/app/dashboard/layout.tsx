@@ -23,7 +23,7 @@ export default function DashboardLayout({
         <main className="flex flex-1 flex-col p-4 md:p-8 w-full max-w-7xl mx-auto">
           {children}
         </main>
-        <footer className="p-8 text-center text-[10px] text-white/30 uppercase tracking-[0.3em] font-black no-print border-t border-white/5 mt-auto">
+        <footer className="p-10 text-center text-[10px] text-white/30 uppercase tracking-[0.3em] font-black no-print border-t border-white/5 mt-auto">
           © 2026 AAMIR ENGINEERING • SYSTEM V2.1.0
         </footer>
       </SidebarInset>
