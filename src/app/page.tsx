@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link"
@@ -14,8 +15,8 @@ export default function Home() {
       </div>
 
       {/* Hero Section */}
-      <main className="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-5xl mx-auto space-y-12 py-20">
-        <div className="bg-accent/10 p-6 rounded-[2.5rem] mb-4 border border-accent/20 shadow-[0_0_50px_rgba(234,179,8,0.1)] animate-bounce-slow">
+      <main className="flex-1 flex flex-col items-center justify-center p-6 text-center max-w-5xl mx-auto space-y-12 py-20 w-full">
+        <div className="bg-accent/10 p-6 rounded-[2.5rem] mb-4 border border-accent/20 shadow-[0_0_50px_rgba(234,179,8,0.1)] animate-bounce-slow flex items-center justify-center mx-auto">
           <Building2 className="h-16 w-16 md:h-20 md:w-20 text-accent" />
         </div>
         
@@ -28,8 +29,8 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-6 pt-4 w-full sm:w-auto px-6">
-          <Button asChild size="lg" className="h-16 px-12 text-xl bg-accent text-accent-foreground hover:bg-accent/90 rounded-2xl shadow-xl hover:shadow-accent/20 transition-all duration-300 group w-full sm:w-auto">
+        <div className="flex justify-center w-full px-4">
+          <Button asChild size="lg" className="h-16 px-12 text-xl bg-accent text-accent-foreground hover:bg-accent/90 rounded-2xl shadow-xl hover:shadow-accent/20 transition-all duration-300 group w-full max-w-md sm:w-auto">
             <Link href="/login" className="flex items-center justify-center">
               Secure Admin Login <Lock className="ml-3 h-6 w-6 group-hover:scale-110 transition-transform" />
             </Link>
