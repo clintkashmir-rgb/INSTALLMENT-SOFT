@@ -1,0 +1,230 @@
+{
+  "entities": {
+    "CustomerProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CustomerProfile",
+      "type": "object",
+      "description": "Represents a customer's account and their primary installment plan details within the GulzarPay Management System.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CustomerProfile entity."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The full name of the customer."
+        },
+        "cnicNumber": {
+          "type": "string",
+          "description": "The Pakistani National Identity Card (CNIC) number of the customer."
+        },
+        "address": {
+          "type": "string",
+          "description": "The residential address of the customer."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The primary contact phone number of the customer."
+        },
+        "guarantorName": {
+          "type": "string",
+          "description": "The full name of the guarantor for the customer's installment plan."
+        },
+        "guarantorCnic": {
+          "type": "string",
+          "description": "The CNIC number of the guarantor."
+        },
+        "itemName": {
+          "type": "string",
+          "description": "The name of the item purchased on installment."
+        },
+        "invoiceAmount": {
+          "type": "number",
+          "description": "The total invoice amount for the item."
+        },
+        "downPayment": {
+          "type": "number",
+          "description": "The initial down payment made by the customer."
+        },
+        "installmentPlanMonths": {
+          "type": "number",
+          "description": "The total number of months for the installment plan (e.g., 3, 6, 9, 12)."
+        },
+        "monthlyInstallment": {
+          "type": "number",
+          "description": "The calculated fixed amount to be paid monthly by the customer."
+        },
+        "installmentStartDate": {
+          "type": "string",
+          "description": "The date when the installment plan officially started.",
+          "format": "date"
+        },
+        "nextDueDate": {
+          "type": "string",
+          "description": "The next upcoming due date for an installment payment, used for reminders.",
+          "format": "date"
+        },
+        "remainingBalance": {
+          "type": "number",
+          "description": "The current outstanding balance remaining on the installment plan."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the customer's installment plan (e.g., 'Active', 'Overdue', 'Completed')."
+        },
+        "passportPhotoUrl": {
+          "type": "string",
+          "description": "URL to the customer's passport-size photo stored in Firebase Storage.",
+          "format": "uri"
+        },
+        "signatureUrl": {
+          "type": "string",
+          "description": "URL to the customer's digitized signature stored in Firebase Storage.",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the customer profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the customer profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "fullName",
+        "cnicNumber",
+        "address",
+        "phoneNumber",
+        "itemName",
+        "invoiceAmount",
+        "downPayment",
+        "installmentPlanMonths",
+        "monthlyInstallment",
+        "installmentStartDate",
+        "nextDueDate",
+        "remainingBalance",
+        "status",
+        "createdAt"
+      ]
+    },
+    "InstallmentPayment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "InstallmentPayment",
+      "type": "object",
+      "description": "Records a single installment payment made by a customer against their plan.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the InstallmentPayment entity."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to the CustomerProfile who made this payment. (Relationship: CustomerProfile 1:N InstallmentPayment)"
+        },
+        "paymentDate": {
+          "type": "string",
+          "description": "The date when the payment was made.",
+          "format": "date"
+        },
+        "amountPaid": {
+          "type": "number",
+          "description": "The amount of money paid in this installment transaction."
+        },
+        "installmentNumber": {
+          "type": "number",
+          "description": "The sequential number of the installment being paid (e.g., 1st, 2nd, etc.)."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "The method used for this payment (e.g., 'Cash', 'Bank Transfer', 'JazzCash')."
+        },
+        "receiptUrl": {
+          "type": "string",
+          "description": "URL to the generated payment receipt, if stored (e.g., in Firebase Storage).",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the payment record was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "customerId",
+        "paymentDate",
+        "amountPaid",
+        "installmentNumber",
+        "paymentMethod",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/admins/{adminUid}",
+        "definition": {
+          "entityName": "AdminRole",
+          "schema": {
+            "$ref": "#/backend/entities/AdminRole"
+          },
+          "description": "Collection for storing Firebase Authentication UIDs of users designated as administrators or agents. The existence of a document with a user's UID in this collection grants them access to customer and payment data. This is crucial for Database-Backed Access Control (DBAC).",
+          "params": [
+            {
+              "name": "adminUid",
+              "description": "The Firebase Authentication UID of the administrator or agent."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/customerProfiles/{customerProfileId}",
+        "definition": {
+          "entityName": "CustomerProfile",
+          "schema": {
+            "$ref": "#/backend/entities/CustomerProfile"
+          },
+          "description": "Main collection for storing customer profiles and their primary installment plan details. Documents include denormalized fields like 'remainingBalance' and 'status' for efficient reads. Access is restricted to authenticated administrators/agents identified in the '/admins' collection. Supports secure 'list' operations for the dashboard and search functionality.",
+          "params": [
+            {
+              "name": "customerProfileId",
+              "description": "The unique identifier for the CustomerProfile document, corresponding to the CustomerProfile.id field."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/customerProfiles/{customerProfileId}/installmentPayments/{installmentPaymentId}",
+        "definition": {
+          "entityName": "InstallmentPayment",
+          "schema": {
+            "$ref": "#/backend/entities/InstallmentPayment"
+          },
+          "description": "Subcollection storing individual installment payments made by a customer. Each document contains payment details, including the 'customerId' for denormalized reference to the parent. Access is restricted to administrators/agents who have access to the parent CustomerProfile. Supports secure 'list' operations for retrieving a customer's payment history.",
+          "params": [
+            {
+              "name": "customerProfileId",
+              "description": "The unique identifier of the parent CustomerProfile document."
+            },
+            {
+              "name": "installmentPaymentId",
+              "description": "The unique identifier for the InstallmentPayment document, corresponding to the InstallmentPayment.id field."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure for the GulzarPay Management System is designed around principles of Authorization Independence, Structural Segregation, and Database-Backed Access Control (DBAC) to ensure security, scalability, and debuggability. Central to this design is the avoidance of hierarchical authorization dependencies, meaning security rules will not rely on costly and complex `get()` calls to parent documents.\n\n**Authorization Independence & DBAC:**\n1.  **`/admins/{adminUid}`:** A top-level collection, `admins`, is introduced to implement DBAC. Each document in this collection will have a `uid` (Firebase Authentication User ID) as its document ID. The mere *existence* of a document with `request.auth.uid` in this collection grants administrative privileges. This ensures authorization is independent of application data and avoids custom claims, simplifying rule evaluation. A simple rule `allow read, write: if exists(/databases/$(database)/documents/admins/$(request.auth.uid));` can control access to all sensitive data.\n\n2.  **`/customerProfiles/{customerProfileId}`:** This is the primary collection for `CustomerProfile` entities. Each document represents a customer's installment plan and personal details. Access to this collection is entirely governed by the `admins` collection; only authenticated users whose `uid` exists in `/admins` can read, create, update, or delete customer profiles. This design ensures Authorization Independence because no `get()` calls to other customer profiles or related data are needed for a specific customer profile's authorization. All documents in this collection share the same security posture (admin-only).\n\n3.  **`/customerProfiles/{customerProfileId}/installmentPayments/{installmentPaymentId}`:** This subcollection stores `InstallmentPayment` entities, representing individual payments made by a customer. This hierarchical structure naturally links payments to their respective customer profiles. Authorization for this subcollection is inherited from its parent `customerProfile`. If an admin can access a `customerProfile`, they can access its `installmentPayments`. The `customerId` field within each `InstallmentPayment` document, as defined in the schema, further provides a denormalized link to the parent, aiding data consistency and simplifying queries, though it doesn't create an authorization dependency in this admin-only context.\n\n**QAP (Query as a Proxy) Support:**\n*   **`/customerProfiles`:** The structural segregation and central `admins` collection enable efficient `list` operations (QAPs). Since all documents in `/customerProfiles` are accessible to any admin, a `list` query for all customer profiles (e.g., for a dashboard or search functionality) can be executed securely. The security rule can simply check if `request.auth.uid` is an admin without needing to filter results based on specific document data. This allows Firestore's indexes to be used optimally.\n*   **`/customerProfiles/{customerProfileId}/installmentPayments`:** Similarly, `list` operations for a specific customer's payments are efficient. Once an admin has access to the parent `customerProfile`, they automatically have permission to `list` all payments within that customer's subcollection. This again avoids complex rule-based filtering and leverages the hierarchical structure for security.\n\n**Data Integrity and Denormalization:**\n*   The `CustomerProfile` entity includes `remainingBalance` and `status` fields. These are denormalized fields designed for efficient reads and UI display. To maintain data integrity, updates to these fields (e.g., when a new `InstallmentPayment` is made) should be handled server-side using Firebase Cloud Functions with transactional writes. This ensures that `remainingBalance` is accurately updated and the `status` reflects the current state (e.g., 'Active', 'Completed') atomicity and consistently.\n\n**Clarity and Predictability:**\n*   The use of explicit `status` fields in `CustomerProfile` (e.g., 'Active', 'Overdue', 'Completed') ensures clear state modeling. Consistent naming conventions for collections (`customerProfiles`, `installmentPayments`) and wildcards (`{customerProfileId}`, `{installmentPaymentId}`) enhance debuggability and predictability of the data structure. `createdAt` and `updatedAt` timestamps further support invariants."
+  }
+}

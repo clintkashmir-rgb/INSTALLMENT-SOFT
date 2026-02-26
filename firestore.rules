@@ -1,0 +1,130 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * GULZARPAY MANAGEMENT SYSTEM - SECURITY POSTURE
+     * 
+     * Core Philosophy:
+     * This ruleset implements a strict Database-Backed Access Control (DBAC) model. Access to sensitive 
+     * financial data (customer profiles and installment payments) is restricted exclusively to 
+     * authorized administrators and agents.
+     * 
+     * Data Structure:
+     * - /admins/{adminUid}: A registry of authorized users.
+     * - /customerProfiles/{customerProfileId}: Top-level collection for customer details and plan status.
+     * - /customerProfiles/{customerProfileId}/installmentPayments/{installmentPaymentId}: Subcollection for payment history.
+     * 
+     * Key Security Decisions:
+     * 1. Authorization Independence: Rules rely on the existence of an admin document rather than complex
+     *    hierarchical lookups, ensuring performance and clarity.
+     * 2. Relational Integrity: On creation, documents must contain internal IDs that match their 
+     *    Firestore path. On update, these relational fields are immutable.
+     * 3. Prototyping Flexibility: Data shapes and types are not strictly enforced to allow for rapid 
+     *    iteration, but authorization (who can write) is strictly guarded.
+     * 4. State Safety: All updates and deletes require explicit verification that the document exists.
+     */
+
+    // --- GLOBAL HELPER FUNCTIONS ---
+
+    /** @description Checks if the request is from an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user exists in the admin registry. */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    /** @description Validates that the internal 'id' field matches the document path ID. */
+    function isIdConsistent(id) {
+      return request.resource.data.id == id;
+    }
+
+    /** @description Validates that the internal 'customerId' field matches the parent path ID. */
+    function isCustomerIdConsistent(customerId) {
+      return request.resource.data.customerId == customerId;
+    }
+
+    /** @description Ensures a specific field remains unchanged during an update. */
+    function isFieldImmutable(field) {
+      return !(field in request.resource.data) || request.resource.data[field] == resource.data[field];
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Admin registry used for DBAC. Only admins can see the full list or manage roles.
+     * @path /admins/{adminUid}
+     * @allow (get) Signed-in user checking their own status.
+     * @deny (create) Non-admin trying to grant themselves permissions.
+     * @principle Database-Backed Access Control (DBAC).
+     */
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false; // Roles should be managed via Firebase Console or Admin SDK
+    }
+
+    /**
+     * @description Customer profiles containing PII and installment summaries.
+     * @path /customerProfiles/{customerProfileId}
+     * @allow (create) An admin creating a new customer with a matching internal ID.
+     * @deny (list) Any user who is not explicitly authorized in the /admins collection.
+     * @principle Role-based access with relational integrity.
+     */
+    match /customerProfiles/{customerProfileId} {
+      allow get, list: if isAdmin();
+      
+      allow create: if isAdmin() && 
+                      isIdConsistent(customerProfileId);
+      
+      allow update: if isAdmin() && 
+                      resource != null && 
+                      isFieldImmutable('id');
+      
+      allow delete: if isAdmin() && 
+                      resource != null;
+
+      /**
+       * @description Records of individual payments. Inherits admin-only access.
+       * @path /customerProfiles/{customerProfileId}/installmentPayments/{installmentPaymentId}
+       * @allow (create) Admin logging a payment, ensuring customerId matches the path.
+       * @deny (update) Changing the customerId after the payment is recorded.
+       * @principle Subcollection inheritance and link consistency.
+       */
+      match /installmentPayments/{installmentPaymentId} {
+        allow get, list: if isAdmin();
+
+        allow create: if isAdmin() && 
+                        isCustomerIdConsistent(customerProfileId) &&
+                        isIdConsistent(installmentPaymentId);
+
+        allow update: if isAdmin() && 
+                        resource != null && 
+                        isFieldImmutable('customerId') &&
+                        isFieldImmutable('id');
+
+        allow delete: if isAdmin() && 
+                        resource != null;
+      }
+    }
+
+    // --- DEFAULT DENY ---
+    // Explicitly deny access to any other paths.
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+/**
+ * DEVELOPMENT NOTES:
+ * 1. To bootstrap your first admin, manually create a document in the 'admins' collection 
+ *    using the Firebase Console where the Document ID is your User UID.
+ * 2. The 'remainingBalance' and 'status' in CustomerProfile should be updated via 
+ *    Cloud Functions triggered by writes to 'installmentPayments' to ensure data consistency.
+ * 3. Receipt generation (PDFs) should be handled server-side, with the resulting URL
+ *    updated in the 'receiptUrl' field of the 'InstallmentPayment' document.
+ */
