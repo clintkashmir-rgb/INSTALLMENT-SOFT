@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect } from "react"
@@ -10,7 +9,6 @@ import {
   UserPlus, 
   Info, 
   CreditCard, 
-  Calendar, 
   ShieldCheck,
   Calculator,
   Camera,
@@ -22,7 +20,6 @@ import { Button } from "@/components/ui/button"
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -33,8 +30,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { calculateInstallment, formatCurrency } from "@/lib/utils"
 import { useToast } from "@/hooks/use-toast"
-import { useFirestore, addDocumentNonBlocking, setDocumentNonBlocking } from "@/firebase"
-import { doc, collection, serverTimestamp } from "firebase/firestore"
+import { useFirestore, setDocumentNonBlocking } from "@/firebase"
+import { doc } from "firebase/firestore"
 
 const customerSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
@@ -96,7 +93,7 @@ export default function AddCustomerPage() {
       monthlyInstallment: calculatedInstallment,
       remainingBalance: values.invoiceAmount - values.downPayment,
       status: "Active",
-      nextDueDate: values.installmentStartDate, // Initially set to start date or calculated next month
+      nextDueDate: values.installmentStartDate,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
@@ -106,17 +103,16 @@ export default function AddCustomerPage() {
       setDocumentNonBlocking(customerRef, customerData, { merge: true })
 
       toast({
-        title: "Customer Added Successfully",
-        description: `Account #${customerId} has been created for ${values.fullName}.`,
+        title: "Success",
+        description: `Account #${customerId} created.`,
       })
       
       router.push(`/customer/${customerId}`)
     } catch (error: any) {
-      console.error(error)
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Could not create account. Check your permissions.",
+        description: "Check internet and try again.",
       })
     } finally {
       setIsSubmitting(false)
@@ -124,280 +120,113 @@ export default function AddCustomerPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto pb-20 px-2 md:px-0">
-      <div className="mb-8">
-        <h2 className="text-2xl md:text-3xl font-headline font-bold text-white tracking-tight flex items-center gap-3">
-          <UserPlus className="h-6 w-6 md:h-8 md:w-8 text-accent" />
-          Customer Onboarding
+    <div className="max-w-4xl mx-auto pb-24 px-1">
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+          <UserPlus className="h-6 w-6 text-accent" />
+          New Customer
         </h2>
-        <p className="text-muted-foreground mt-2 text-sm md:text-base">Open a new installment account for a customer.</p>
       </div>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 md:space-y-8">
-          <Card className="border-none shadow-xl bg-card/50 backdrop-blur-sm">
-            <CardHeader className="border-b border-white/5 bg-white/5">
-              <CardTitle className="text-white text-lg flex items-center gap-2">
-                <Info className="h-5 w-5 text-accent" />
-                Basic Information
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <Card className="border-none bg-card shadow-lg">
+            <CardHeader className="bg-white/5 py-4">
+              <CardTitle className="text-white text-base flex items-center gap-2">
+                <Info className="h-4 w-4 text-accent" />
+                Personal Info
               </CardTitle>
-              <CardDescription className="text-slate-400">Customer personal details and identification.</CardDescription>
             </CardHeader>
-            <CardContent className="p-4 md:p-6 grid gap-4 md:gap-6 md:grid-cols-2">
-              <FormField
-                control={form.control}
-                name="fullName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-white">Full Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Muhammad Ali" className="bg-background/50 border-white/10 text-white text-base" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="cnicNumber"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-white">CNIC Number (13 digits)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="42101xxxxxxxx" className="bg-background/50 border-white/10 text-white text-base" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="phoneNumber"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-white">Phone Number</FormLabel>
-                    <FormControl>
-                      <Input placeholder="03001234567" className="bg-background/50 border-white/10 text-white text-base" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="address"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-white">Home Address</FormLabel>
-                    <FormControl>
-                      <Input placeholder="House #, Street, Area, City" className="bg-background/50 border-white/10 text-white text-base" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+            <CardContent className="p-4 grid gap-4 md:grid-cols-2">
+              <FormField control={form.control} name="fullName" render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-white text-xs">Full Name</FormLabel>
+                  <FormControl><Input className="bg-background border-white/10 h-12" {...field} /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
+              <FormField control={form.control} name="cnicNumber" render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-white text-xs">CNIC (13 Digits)</FormLabel>
+                  <FormControl><Input type="number" className="bg-background border-white/10 h-12" {...field} /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
+              <FormField control={form.control} name="phoneNumber" render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-white text-xs">Phone</FormLabel>
+                  <FormControl><Input className="bg-background border-white/10 h-12" {...field} /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
+              <FormField control={form.control} name="address" render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-white text-xs">Address</FormLabel>
+                  <FormControl><Input className="bg-background border-white/10 h-12" {...field} /></FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
             </CardContent>
           </Card>
 
-          <Card className="border-none shadow-xl bg-card/50 backdrop-blur-sm">
-            <CardHeader className="border-b border-white/5 bg-white/5">
-              <CardTitle className="text-white text-lg flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-accent" />
-                Guarantor Details
+          <Card className="border-none bg-card shadow-lg">
+            <CardHeader className="bg-white/5 py-4">
+              <CardTitle className="text-white text-base flex items-center gap-2">
+                <CreditCard className="h-4 w-4 text-accent" />
+                Plan Details
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-4 md:p-6 grid gap-4 md:gap-6 md:grid-cols-2">
-              <FormField
-                control={form.control}
-                name="guarantorName"
-                render={({ field }) => (
+            <CardContent className="p-4 space-y-4">
+              <div className="grid gap-4 md:grid-cols-2">
+                <FormField control={form.control} name="itemName" render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white">Guarantor Full Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Ahmad Khan" className="bg-background/50 border-white/10 text-white text-base" {...field} />
-                    </FormControl>
+                    <FormLabel className="text-white text-xs">Item Name</FormLabel>
+                    <FormControl><Input className="bg-background border-white/10 h-12" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="guarantorCnic"
-                render={({ field }) => (
+                )} />
+                <FormField control={form.control} name="invoiceAmount" render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white">Guarantor CNIC</FormLabel>
-                    <FormControl>
-                      <Input placeholder="42101xxxxxxxx" className="bg-background/50 border-white/10 text-white text-base" {...field} />
-                    </FormControl>
+                    <FormLabel className="text-white text-xs">Total Amount</FormLabel>
+                    <FormControl><Input type="number" className="bg-background border-white/10 h-12" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
-                )}
-              />
-            </CardContent>
-          </Card>
-
-          <Card className="border-none shadow-xl bg-card/50 backdrop-blur-sm">
-            <CardHeader className="border-b border-white/5 bg-white/5">
-              <CardTitle className="text-white text-lg flex items-center gap-2">
-                <CreditCard className="h-5 w-5 text-accent" />
-                Installment Plan
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-4 md:p-6 space-y-6">
-              <div className="grid gap-4 md:gap-6 md:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name="itemName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-white">Item Name</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Haier Refrigerator 12cuft" className="bg-background/50 border-white/10 text-white text-base" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="invoiceAmount"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-white">Invoice Amount (Rs.)</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="85000" className="bg-background/50 border-white/10 text-white text-base" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="downPayment"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-white">Down Payment (Rs.)</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="15000" className="bg-background/50 border-white/10 text-white text-base" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="installmentPlanMonths"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-white">Plan Duration</FormLabel>
-                      <Select onValueChange={(val) => field.onChange(parseInt(val))} defaultValue={field.value.toString()}>
-                        <FormControl>
-                          <SelectTrigger className="bg-background/50 border-white/10 text-white h-12">
-                            <SelectValue placeholder="Select plan" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="3">3 Months</SelectItem>
-                          <SelectItem value="6">6 Months</SelectItem>
-                          <SelectItem value="9">9 Months</SelectItem>
-                          <SelectItem value="12">12 Months</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                )} />
               </div>
 
-              <div className="bg-primary/10 rounded-2xl p-4 md:p-6 border border-primary/20">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="bg-accent p-2 md:p-3 rounded-xl">
-                      <Calculator className="h-6 w-6 text-accent-foreground" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] md:text-sm font-medium text-slate-400 uppercase tracking-wider">Monthly Payment</p>
-                      <h4 className="text-2xl md:text-3xl font-bold text-white">{formatCurrency(calculatedInstallment)}</h4>
-                    </div>
-                  </div>
-                  <div className="md:text-right border-t md:border-t-0 border-white/5 pt-4 md:pt-0">
-                    <p className="text-[10px] md:text-sm text-slate-400 uppercase">Remaining Balance</p>
-                    <p className="text-lg md:text-xl font-semibold text-white">{formatCurrency(invoiceAmount - downPayment)}</p>
-                  </div>
-                </div>
+              <div className="bg-primary/10 p-4 rounded-xl border border-primary/20 text-center">
+                <p className="text-[10px] text-slate-400 uppercase">Monthly Installment</p>
+                <h4 className="text-2xl font-bold text-white">{formatCurrency(calculatedInstallment)}</h4>
               </div>
 
-              <div className="grid gap-4 md:gap-6 md:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name="installmentStartDate"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-white">Start Date</FormLabel>
-                      <FormControl>
-                        <Input type="date" className="bg-background/50 border-white/10 text-white h-12" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="paymentDay"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-white">Payment Day (Every Month)</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="bg-background/50 border-white/10 text-white h-12">
-                            <SelectValue placeholder="Select day" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {[1, 5, 10, 15, 20, 25].map(day => (
-                            <SelectItem key={day} value={day.toString()}>{day}th of month</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+              <div className="grid gap-4 grid-cols-2">
+                <FormField control={form.control} name="downPayment" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-white text-xs">Advance</FormLabel>
+                    <FormControl><Input type="number" className="bg-background border-white/10 h-12" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="installmentPlanMonths" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-white text-xs">Months</FormLabel>
+                    <Select onValueChange={(val) => field.onChange(parseInt(val))} defaultValue={field.value.toString()}>
+                      <FormControl><SelectTrigger className="h-12 bg-background border-white/10"><SelectValue /></SelectTrigger></FormControl>
+                      <SelectContent>
+                        <SelectItem value="3">3 M</SelectItem>
+                        <SelectItem value="6">6 M</SelectItem>
+                        <SelectItem value="12">12 M</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </FormItem>
+                )} />
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-none shadow-xl bg-card/50 backdrop-blur-sm">
-            <CardHeader className="border-b border-white/5 bg-white/5">
-              <CardTitle className="text-white text-lg flex items-center gap-2">
-                <Camera className="h-5 w-5 text-accent" />
-                Documentation
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-4 md:p-6 grid gap-6 md:grid-cols-2">
-               <div className="space-y-4">
-                <FormLabel className="text-white">Passport Photo Upload</FormLabel>
-                <div className="aspect-square w-full max-w-[160px] border-2 border-dashed border-white/10 rounded-2xl flex flex-col items-center justify-center bg-white/5 hover:bg-white/10 cursor-pointer transition-colors">
-                  <Camera className="h-8 w-8 text-slate-500 mb-2" />
-                  <span className="text-[10px] text-slate-400 font-medium">Click to Upload</span>
-                </div>
-              </div>
-              <div className="space-y-4">
-                <FormLabel className="text-white">Signature Capture</FormLabel>
-                <div className="h-[160px] w-full border-2 border-dashed border-white/10 rounded-2xl flex flex-col items-center justify-center bg-white/5">
-                  <Signature className="h-8 w-8 text-slate-500 mb-2" />
-                  <span className="text-[10px] text-slate-400 font-medium italic">Digital Signature Area</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <div className="flex flex-col-reverse md:flex-row justify-end gap-4">
-            <Button variant="outline" type="button" size="lg" className="border-white/10 text-white h-14" onClick={() => router.back()}>Cancel</Button>
-            <Button type="submit" size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 h-14 md:px-12 font-bold" disabled={isSubmitting}>
-              {isSubmitting ? <><Loader2 className="h-5 w-5 animate-spin mr-2" /> Saving...</> : "Create Account"}
-            </Button>
-          </div>
+          <Button type="submit" className="w-full h-14 bg-accent text-accent-foreground font-bold text-lg rounded-xl" disabled={isSubmitting}>
+            {isSubmitting ? <Loader2 className="animate-spin" /> : "Save Customer"}
+          </Button>
         </form>
       </Form>
     </div>
