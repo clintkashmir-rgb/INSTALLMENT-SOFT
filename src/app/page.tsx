@@ -13,7 +13,7 @@ export default function Home() {
         
         <div className="space-y-4">
           <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-none">
-            GULZAR ALI <span className="text-accent">CORPORATION</span>
+            AAMIR <span className="text-accent">ENGINEERING</span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground font-medium max-w-2xl mx-auto">
             The premium installment management system built for trust, transparency, and growth.
@@ -51,7 +51,7 @@ export default function Home() {
       </main>
 
       <footer className="p-8 text-center text-xs text-muted-foreground/50 uppercase tracking-widest font-bold">
-        © 2024 Gulzar Ali Corporation • System v2.1.0
+        © 2026 AAMIR ENGINEERING • SYSTEM V2.1.0
       </footer>
     </div>
   )
