@@ -28,7 +28,7 @@ export default function DashboardPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-3xl font-headline font-bold text-white tracking-tight">System Overview</h2>
-          <p className="text-muted-foreground mt-1">Welcome back, Admin. System is running at optimal efficiency.</p>
+          <p className="text-white font-medium mt-1">Assalam-o-Alaikum, Elyas Sahib! Apka aj ka din kesa raha?</p>
         </div>
         <div className="flex gap-2">
           <div className="relative">
@@ -53,11 +53,11 @@ export default function DashboardPage() {
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
+                  <p className="text-sm font-medium text-white/70">{stat.title}</p>
                   <h3 className="text-2xl font-bold text-white mt-1">{stat.value}</h3>
                 </div>
               </div>
-              <div className="mt-4 flex items-center text-xs text-muted-foreground">
+              <div className="mt-4 flex items-center text-xs text-white/50">
                 <span className="text-green-400 flex items-center font-medium mr-1">
                   <ArrowUpRight className="h-3 w-3 mr-0.5" /> 12%
                 </span>
@@ -75,7 +75,7 @@ export default function DashboardPage() {
               <AlertTriangle className="h-5 w-5 text-destructive" />
               Critical Overdue Accounts
             </CardTitle>
-            <CardDescription className="text-muted-foreground">Accounts overdue by more than 5 days</CardDescription>
+            <CardDescription className="text-white/60">Accounts overdue by more than 5 days</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -87,7 +87,7 @@ export default function DashboardPage() {
                     </div>
                     <div>
                       <p className="font-semibold text-white">Customer Sample {i}</p>
-                      <p className="text-xs text-muted-foreground">ID: #CUST-10{i}</p>
+                      <p className="text-xs text-white/40">ID: #CUST-10{i}</p>
                     </div>
                   </div>
                   <div className="text-right">
@@ -109,7 +109,7 @@ export default function DashboardPage() {
               <CalendarClock className="h-5 w-5 text-accent" />
               Recent Collections
             </CardTitle>
-            <CardDescription className="text-muted-foreground">Last 5 installment payments received</CardDescription>
+            <CardDescription className="text-white/60">Last 5 installment payments received</CardDescription>
           </CardHeader>
           <CardContent>
              <div className="space-y-4">
@@ -121,12 +121,12 @@ export default function DashboardPage() {
                     </div>
                     <div>
                       <p className="font-semibold text-white">Payment Demo {i}</p>
-                      <p className="text-xs text-muted-foreground">Cash Transaction</p>
+                      <p className="text-xs text-white/40">Cash Transaction</p>
                     </div>
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-bold text-green-400">+Rs. 8,200</p>
-                    <p className="text-[10px] text-muted-foreground uppercase">Today, 10:30 AM</p>
+                    <p className="text-[10px] text-white/40 uppercase">Today, 10:30 AM</p>
                   </div>
                 </div>
               ))}
