@@ -4,42 +4,34 @@
 
 @layer base {
   :root {
-    --background: 212 19% 15%;
+    --background: 212 19% 10%;
     --foreground: 0 0% 100%;
-    --card: 0 0% 100%;
-    --card-foreground: 221 82% 15%;
-    --popover: 212 19% 15%;
+    --card: 212 19% 15%;
+    --card-foreground: 0 0% 100%;
+    --popover: 212 19% 10%;
     --popover-foreground: 0 0% 100%;
-    --primary: 221 82% 33%;
+    --primary: 221 82% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 212 19% 25%;
+    --secondary: 212 19% 20%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 212 19% 20%;
-    --muted-foreground: 212 10% 70%;
+    --muted: 212 19% 25%;
+    --muted-foreground: 212 10% 85%;
     --accent: 45 78% 55%;
     --accent-foreground: 221 82% 10%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 212 19% 25%;
-    --input: 212 19% 25%;
+    --border: 212 19% 20%;
+    --input: 212 19% 20%;
     --ring: 45 78% 55%;
-    --radius: 0.75rem;
-    --sidebar-background: 221 82% 10%;
-    --sidebar-foreground: 0 0% 90%;
+    --radius: 1rem;
+    --sidebar-background: 221 82% 8%;
+    --sidebar-foreground: 0 0% 100%;
     --sidebar-primary: 45 78% 55%;
     --sidebar-primary-foreground: 221 82% 10%;
-    --sidebar-accent: 221 82% 20%;
+    --sidebar-accent: 221 82% 15%;
     --sidebar-accent-foreground: 45 78% 55%;
-    --sidebar-border: 221 82% 15%;
+    --sidebar-border: 221 82% 12%;
     --sidebar-ring: 45 78% 55%;
-  }
-
-  .dark {
-    --background: 212 19% 10%;
-    --foreground: 0 0% 100%;
-    /* Keep cards white even in dark mode for that premium high-contrast look requested */
-    --card: 0 0% 100%;
-    --card-foreground: 221 82% 15%;
   }
 }
 
@@ -49,6 +41,9 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white;
   }
 }
 
@@ -66,6 +61,10 @@
   @page {
     size: A4;
     margin: 1cm;
+  }
+  * {
+    color: black !important;
+    border-color: #ddd !important;
   }
 }
 
