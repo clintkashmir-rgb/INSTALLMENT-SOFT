@@ -4,34 +4,34 @@
 
 @layer base {
   :root {
-    --background: 212 19% 10%;
+    --background: 221 82% 5%;
     --foreground: 0 0% 100%;
-    --card: 212 19% 15%;
+    --card: 221 82% 8%;
     --card-foreground: 0 0% 100%;
-    --popover: 212 19% 10%;
+    --popover: 221 82% 5%;
     --popover-foreground: 0 0% 100%;
     --primary: 221 82% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 212 19% 20%;
+    --secondary: 221 82% 12%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 212 19% 25%;
-    --muted-foreground: 0 0% 95%;
-    --accent: 45 78% 55%;
-    --accent-foreground: 221 82% 10%;
+    --muted: 221 82% 15%;
+    --muted-foreground: 0 0% 90%;
+    --accent: 45 93% 47%;
+    --accent-foreground: 221 82% 5%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 212 19% 25%;
-    --input: 212 19% 25%;
-    --ring: 45 78% 55%;
+    --border: 221 82% 15%;
+    --input: 221 82% 15%;
+    --ring: 45 93% 47%;
     --radius: 1rem;
-    --sidebar-background: 221 82% 8%;
+    --sidebar-background: 221 82% 4%;
     --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 45 78% 55%;
-    --sidebar-primary-foreground: 221 82% 10%;
-    --sidebar-accent: 221 82% 15%;
-    --sidebar-accent-foreground: 45 78% 55%;
-    --sidebar-border: 221 82% 12%;
-    --sidebar-ring: 45 78% 55%;
+    --sidebar-primary: 45 93% 47%;
+    --sidebar-primary-foreground: 221 82% 5%;
+    --sidebar-accent: 221 82% 10%;
+    --sidebar-accent-foreground: 45 93% 47%;
+    --sidebar-border: 221 82% 8%;
+    --sidebar-ring: 45 93% 47%;
   }
 }
 
@@ -43,13 +43,13 @@
     @apply bg-background text-foreground font-body antialiased;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply text-white;
+    @apply text-white font-bold;
   }
   p, span, label, div {
     @apply text-white;
   }
-  .text-muted-foreground {
-    @apply text-white/80;
+  input, select, textarea {
+    @apply text-white bg-secondary border-border focus:ring-accent !important;
   }
 }
 
@@ -66,14 +66,20 @@
   }
   @page {
     size: A4;
-    margin: 1cm;
+    margin: 1.5cm;
   }
   * {
     color: black !important;
-    border-color: #ddd !important;
+    border-color: #000 !important;
+    background: transparent !important;
   }
-  h1, h2, h3, h4, h5, h6, p, span, label, div {
+  h1, h2, h3, h4, h5, h6, p, span, label, div, td, th {
     color: black !important;
+  }
+  .print-card {
+    border: 1px solid black !important;
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
   }
 }
 

@@ -22,127 +22,126 @@ export default function PaymentReceiptPage() {
   if (isCustomerLoading || isPaymentLoading) {
     return (
       <div className="flex h-screen items-center justify-center bg-white text-black">
-        <Loader2 className="h-8 w-8 animate-spin" />
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
       </div>
     )
   }
 
   if (!customer || !payment) {
     return (
-      <div className="p-10 text-center bg-white text-black">
-        <h1 className="text-2xl font-bold">Receipt Not Found</h1>
+      <div className="p-20 text-center bg-white text-black font-black">
+        <h1 className="text-2xl">RECEIPT NOT FOUND</h1>
       </div>
     )
   }
 
   return (
-    <div className="max-w-[15cm] mx-auto p-10 bg-white text-black min-h-[20cm] border shadow-xl print:border-none print:shadow-none font-sans">
+    <div className="max-w-[15cm] mx-auto p-10 bg-white text-black min-h-[20cm] border shadow-2xl print:border-none print:shadow-none font-sans">
       {/* Header */}
-      <div className="flex justify-between items-center border-b-2 border-primary pb-4 mb-6">
-        <div className="flex gap-3 items-center">
+      <div className="flex justify-between items-center border-b-2 border-primary pb-5 mb-8">
+        <div className="flex gap-4 items-center">
           <div className="bg-primary p-2 rounded-xl">
-            <Building2 className="h-6 w-6 text-white" />
+            <Building2 className="h-8 w-8 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-black text-primary tracking-tighter uppercase">GULZAR ALI CORPORATION</h1>
-            <p className="text-[8px] font-bold tracking-[0.2em] text-accent-foreground opacity-70">PREMIUM INSTALLMENT MANAGEMENT</p>
+            <h1 className="text-2xl font-black text-primary tracking-tighter uppercase leading-none">GULZAR ALI CORPORATION</h1>
+            <p className="text-[8px] font-black tracking-[0.2em] text-accent opacity-70 mt-1 uppercase">Installment Management</p>
           </div>
         </div>
-        <div className="text-right text-[8px] font-medium leading-tight text-black">
+        <div className="text-right text-[8px] font-black uppercase leading-tight text-black">
           <p>+92 300 1234567</p>
-          <p>info@gulzarali.com</p>
-          <p>Main Market, Shop #12, Karachi</p>
+          <p>Karachi, Pakistan</p>
         </div>
       </div>
 
-      <div className="text-center mb-6">
-        <div className="inline-flex items-center gap-2 bg-green-50 px-4 py-2 rounded-full border border-green-200">
-          <CheckCircle2 className="h-4 w-4 text-green-600" />
-          <span className="text-sm font-bold text-green-700 uppercase tracking-widest">Payment Receipt</span>
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center gap-2 bg-green-50 px-6 py-3 rounded-full border border-green-200 shadow-sm">
+          <CheckCircle2 className="h-5 w-5 text-green-600" />
+          <span className="text-sm font-black text-green-700 uppercase tracking-widest">OFFICIAL PAYMENT RECEIPT</span>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 mb-6 text-sm text-black">
-        <div className="bg-slate-50 p-3 rounded-lg border border-slate-100">
-          <p className="text-[10px] text-slate-500 font-bold uppercase mb-1">Receipt Information</p>
+      <div className="grid grid-cols-2 gap-6 mb-8 text-xs text-black">
+        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+          <p className="text-[9px] text-slate-500 font-black uppercase mb-2 tracking-widest">Receipt Info</p>
           <div className="space-y-1">
-            <p><span className="font-semibold">Receipt No:</span> <span className="font-mono text-primary font-bold">{payment.id}</span></p>
-            <p><span className="font-semibold">Date:</span> {payment.paymentDate}</p>
-            <p><span className="font-semibold">Installment #:</span> {payment.installmentNumber}</p>
+            <p><span className="font-bold uppercase opacity-60">No:</span> <span className="font-black text-primary font-mono">{payment.id}</span></p>
+            <p><span className="font-bold uppercase opacity-60">Date:</span> <span className="font-black">{payment.paymentDate}</span></p>
+            <p><span className="font-bold uppercase opacity-60">Inst #:</span> <span className="font-black"># {payment.installmentNumber}</span></p>
           </div>
         </div>
-        <div className="bg-slate-50 p-3 rounded-lg border border-slate-100">
-          <p className="text-[10px] text-slate-500 font-bold uppercase mb-1">Customer Information</p>
+        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+          <p className="text-[9px] text-slate-500 font-black uppercase mb-2 tracking-widest">Customer Info</p>
           <div className="space-y-1">
-            <p><span className="font-semibold">Name:</span> {customer.fullName}</p>
-            <p><span className="font-semibold">ID:</span> {customer.id}</p>
-            <p><span className="font-semibold">Item:</span> {customer.itemName}</p>
+            <p><span className="font-bold uppercase opacity-60">Name:</span> <span className="font-black uppercase">{customer.fullName}</span></p>
+            <p><span className="font-bold uppercase opacity-60">ID:</span> <span className="font-black font-mono">{customer.id}</span></p>
+            <p><span className="font-bold uppercase opacity-60">Item:</span> <span className="font-black uppercase">{customer.itemName}</span></p>
           </div>
         </div>
       </div>
 
-      <div className="border rounded-lg overflow-hidden mb-6 text-black">
-        <table className="w-full text-sm">
-          <thead className="bg-slate-100 border-b">
+      <div className="border-2 border-slate-100 rounded-2xl overflow-hidden mb-8 text-black shadow-sm">
+        <table className="w-full text-xs">
+          <thead className="bg-slate-50 border-b-2 border-slate-100">
             <tr>
-              <th className="px-4 py-2 text-left font-bold text-slate-700">Description</th>
-              <th className="px-4 py-2 text-right font-bold text-slate-700">Amount</th>
+              <th className="px-6 py-4 text-left font-black text-slate-700 uppercase tracking-widest">Description</th>
+              <th className="px-6 py-4 text-right font-black text-slate-700 uppercase tracking-widest">Amount</th>
             </tr>
           </thead>
           <tbody>
-            <tr className="border-b">
-              <td className="px-4 py-4">Installment Payment for {customer.itemName}</td>
-              <td className="px-4 py-4 text-right font-bold">{formatCurrency(payment.amountPaid)}</td>
+            <tr className="border-b border-slate-100">
+              <td className="px-6 py-6 font-bold uppercase">Installment Payment for {customer.itemName}</td>
+              <td className="px-6 py-6 text-right font-black text-lg">{formatCurrency(payment.amountPaid)}</td>
             </tr>
             <tr className="bg-slate-50/50">
-              <td className="px-4 py-3 text-right text-slate-500 font-medium">Payment Method</td>
-              <td className="px-4 py-3 text-right font-semibold">{payment.paymentMethod}</td>
+              <td className="px-6 py-4 text-right text-slate-500 font-black uppercase tracking-tighter">Method</td>
+              <td className="px-6 py-4 text-right font-black uppercase">{payment.paymentMethod}</td>
             </tr>
             <tr className="bg-primary text-white">
-              <td className="px-4 py-3 text-right font-bold uppercase text-[10px]">Total Received</td>
-              <td className="px-4 py-3 text-right text-lg font-black">{formatCurrency(payment.amountPaid)}</td>
+              <td className="px-6 py-4 text-right font-black uppercase text-[10px] tracking-widest">Total Received</td>
+              <td className="px-6 py-4 text-right text-2xl font-black">{formatCurrency(payment.amountPaid)}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-8 text-black">
-        <div className="flex justify-between items-center text-xs">
+      <div className="bg-slate-50 p-6 rounded-2xl border-2 border-slate-100 mb-10 text-black">
+        <div className="flex justify-between items-center">
           <div>
-            <p className="text-slate-500 font-bold uppercase mb-1">Remaining Balance</p>
-            <p className="text-lg font-black text-slate-900">{formatCurrency(customer.remainingBalance)}</p>
+            <p className="text-slate-500 font-black uppercase mb-1 text-[9px] tracking-widest">Outstanding Balance</p>
+            <p className="text-xl font-black text-slate-900 leading-none">{formatCurrency(customer.remainingBalance)}</p>
           </div>
           <div className="text-right">
-            <p className="text-slate-500 font-bold uppercase mb-1">Status</p>
-            <p className={`font-bold uppercase ${customer.remainingBalance <= 0 ? 'text-green-600' : 'text-primary'}`}>
-              {customer.remainingBalance <= 0 ? 'Completed' : 'Active'}
+            <p className="text-slate-500 font-black uppercase mb-1 text-[9px] tracking-widest">Current Status</p>
+            <p className={`font-black uppercase text-lg leading-none ${customer.remainingBalance <= 0 ? 'text-green-600' : 'text-primary'}`}>
+              {customer.remainingBalance <= 0 ? 'COMPLETED' : 'ACTIVE'}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-12 mt-12 mb-10 text-black">
+      <div className="grid grid-cols-2 gap-16 mt-16 mb-12 text-black">
         <div className="text-center">
-          <div className="border-b border-black h-10 mb-2"></div>
-          <p className="text-[10px] font-bold uppercase">Customer Signature</p>
+          <div className="border-b-2 border-black h-12 mb-3"></div>
+          <p className="text-[10px] font-black uppercase tracking-widest">Customer Sign</p>
         </div>
         <div className="text-center">
-          <div className="border-b border-black h-10 mb-2"></div>
-          <p className="text-[10px] font-bold uppercase">Authorized Stamp</p>
+          <div className="border-b-2 border-black h-12 mb-3"></div>
+          <p className="text-[10px] font-black uppercase tracking-widest">Authorized Stamp</p>
         </div>
       </div>
 
-      <div className="pt-4 border-t border-slate-100 text-[8px] text-center text-slate-400 font-medium space-y-1">
-        <p>This is a computer generated payment receipt and does not require a physical signature for validity.</p>
+      <div className="pt-6 border-t border-slate-100 text-[8px] text-center text-slate-400 font-black space-y-2 uppercase tracking-[0.3em]">
+        <p>Computer generated document. No physical signature required for validity.</p>
         <p>© 2026 AAMIR ENGINEERING • SYSTEM V2.1.0</p>
       </div>
 
       <div className="mt-8 no-print flex justify-center">
         <button 
           onClick={() => window.print()}
-          className="bg-primary text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg hover:shadow-xl transition-all"
+          className="bg-primary text-white px-10 py-3 rounded-2xl text-sm font-black shadow-2xl hover:scale-105 transition-transform"
         >
-          Print Receipt
+          PRINT RECEIPT
         </button>
       </div>
     </div>
